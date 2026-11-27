@@ -17,6 +17,7 @@ public class Board {
 
     private final int[][] grid = new int[ROWS][COLS];
     private final Random random;
+    private final float pace;
     private int[][] piece;
     private int pieceRow;
     private int pieceCol;
@@ -27,12 +28,18 @@ public class Board {
     private int lines;
     private boolean gameOver;
 
-    public Board() {
-        this(new Random());
+    /** @param pace how long each row takes to fall compared with normal: above 1 is gentler, below 1 is faster */
+    public Board(float pace) {
+        this(new Random(), pace);
     }
 
     Board(Random random) {
+        this(random, 1f);
+    }
+
+    Board(Random random, float pace) {
         this.random = random;
+        this.pace = pace;
         nextIndex = random.nextInt(Tetronimoes.tetronimoes.length);
         spawn();
     }
@@ -50,9 +57,9 @@ public class Board {
         }
     }
 
-    /** Seconds per row: 0.8 at level 1, a little faster each level, never quicker than a soft drop. */
+    /** Seconds per row at normal pace: 0.8 at level 1, a little faster each level, never quicker than a soft drop. */
     float fallInterval() {
-        return Math.max(SOFT_DROP_SECONDS, 0.8f * (float) Math.pow(0.85, level - 1));
+        return Math.max(SOFT_DROP_SECONDS, pace * 0.8f * (float) Math.pow(0.85, level - 1));
     }
 
     public boolean moveLeft() {
@@ -84,10 +91,17 @@ public class Board {
         if (gameOver) {
             return;
         }
-        while (!collides(piece, pieceRow + 1, pieceCol)) {
-            pieceRow++;
-        }
+        pieceRow = landingRow();
         settle();
+    }
+
+    /** The row the falling piece would settle on if dropped now. */
+    public int landingRow() {
+        int row = pieceRow;
+        while (!collides(piece, row + 1, pieceCol)) {
+            row++;
+        }
+        return row;
     }
 
     private void stepDown() {

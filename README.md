@@ -1,32 +1,46 @@
-# Tetris
+# Stack Attack
 
-Classic Tetris, made with [libGDX](https://libgdx.com/). It runs in a browser, on a desktop and on Android.
+A falling-blocks game made with [libGDX](https://libgdx.com/). It runs in a browser, on a desktop and on Android, and
+is built so a small child can play it on a phone. (The repo is still called Tetris; the game isn't, because "Tetris"
+is a trademark.)
 
 **Play it:** https://nkosie199.github.io/Tetris/
 
 ## How it plays
 
-Pieces fall into a 10-wide board. Move and rotate them to fill whole rows; a full row clears and scores 50 points per
-line. Every 10 lines the level goes up and pieces fall faster (0.8 seconds per row at level 1, 15% quicker each
-level). The game ends when a new piece has no room.
+Blocks fall into a 10-wide board. Move and turn them to fill whole rows; a full row clears and scores 50 points per
+line. Every 10 lines the level goes up and blocks fall faster. The game ends when a new block has no room.
+
+## Screens
+
+- **Menu**: Play, How to play, Settings, and the best score on this device.
+- **How to play**: the goal, and every on-screen button next to the keys that do the same.
+- **Settings** (saved in the browser): on-screen buttons (Auto shows them on touch screens, Always, Off), speed
+  (Gentle, Normal, Fast) and "Show where it lands" (a faint copy of the block where it will land).
+- **Pause** (the Pause button, P or Esc, or leaving the tab): Keep playing, Start again, Menu.
+- **Game over**: the score, "New best score!" when it is one, Play again and Menu.
 
 ## Controls
 
-| | Keyboard (desktop and browser) | Touch (phones and tablets) |
+| | Keyboard | On-screen buttons |
 |---|---|---|
-| Move left / right | Left / Right (hold to repeat) | Tap the left or right third of the board |
-| Rotate | Up | Tap the middle of the board |
-| Fall faster | Down (hold) | |
-| Drop straight down | Space | Tap the bottom fifth of the board |
-| Pause / carry on | P or Esc | Tap the side panel |
-| Play again after game over | Enter | Tap anywhere |
+| Move left / right | Left / Right or A / D (hold to repeat) | Left / Right (hold to repeat) |
+| Turn | Up, W or X | Turn |
+| Fall faster | Down or S (hold) | Faster (hold) |
+| Drop straight down | Space | Drop |
+| Pause | P or Esc | Pause (top of the side panel) |
+| Menus | Up / Down to choose, Enter or Space to pick, Esc to go back | Tap |
+
+The on-screen buttons sit under the board when the phone is upright and either side of it when it is sideways, so
+fingers never cover the board. Several fingers work at once. With the buttons turned off, tapping the board still
+works: the left or right third moves, the middle turns, the bottom fifth drops.
 
 ## Platforms
 
 - **Browser** (what LuckyB players get): fills the window and keeps the board's shape. On a desktop browser, click the
-  game once so it gets the keyboard. On a phone use the touch controls; one tap is one move.
-- **Desktop** (Windows, macOS, Linux): a 416x588 window.
-- **Android**: same touch controls; needs the Android SDK to build.
+  game once so it gets the keyboard.
+- **Desktop** (Windows, macOS, Linux): a 540x760 window.
+- **Android**: needs the Android SDK to build.
 
 ## Build and run
 
@@ -34,7 +48,8 @@ level). The game ends when a new piece has no room.
 - Browser: `gradlew html:dist` builds into `html/build/dist`; serve it, e.g.
   `python -m http.server 8090 --directory html/build/dist`, then open http://localhost:8090.
 - Android: `gradlew android:installDebug android:run`.
-- Tests: `gradlew core:test` checks the game rules in `core/src/main/java/com/mygdx/tetris/Board.java`.
+- Tests: `gradlew core:test` checks the game rules in `core/src/main/java/com/mygdx/tetris/Board.java`. Screens and
+  buttons are in `StackAttack.java`, `MenuScreen.java`, `PlayScreen.java` and the `ui` package.
 
 ## Deploy
 
