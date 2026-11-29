@@ -165,4 +165,22 @@ class BoardTest {
         board.update(10f, true);
         assertArrayEquals(piece, board.getPiece());
     }
+
+    @Test
+    void landingRowIsWhereAHardDropSettlesThePiece() {
+        Board board = boardDealing(SQUARE);
+        int landing = board.landingRow();
+        int col = board.getPieceCol();
+        board.hardDrop();
+        assertEquals(Board.ROWS - 2, landing);
+        assertTrue(board.cell(landing, col) != 0);
+        assertTrue(board.cell(landing + 1, col) != 0);
+    }
+
+    @Test
+    void aGentlePaceFallsMoreSlowlyThanNormal() {
+        Board normal = new Board(new Random(1), 1f);
+        Board gentle = new Board(new Random(1), 1.7f);
+        assertTrue(gentle.fallInterval() > normal.fallInterval());
+    }
 }
